@@ -84,6 +84,41 @@
       ]
     },
     {
+      "description": "Slack 内の Ctrl+4 で Slack のウィンドウを順に切り替える（macOS の「次のウィンドウを操作対象にする」に割り当てている Ctrl+Space を送る）",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "4",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "spacebar",
+              "modifiers": [
+                "left_control"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.tinyspeck\\.slackmacgap$"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "description": "Cmd+Shift+D で macOS のダークモード・ライトモードを切り替える",
       "manipulators": [
         {
