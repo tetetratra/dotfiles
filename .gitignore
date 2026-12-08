@@ -10,7 +10,4 @@ tmp
 .aider*
 .claude/settings.local.json
 
-# codex用
-claude/skills/.system/
-
 .playwright-mcp

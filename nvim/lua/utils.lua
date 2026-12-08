@@ -53,27 +53,6 @@ function get_github_url()
   vim.fn.system({ "open", github_url })
 end
 
-function git_relative_filepath()
-  -- 現在編集中のファイルの絶対パスを取得
-  local filepath = vim.fn.expand("%:p")
-  if filepath == "" then
-    return ""
-  end
-  -- Git ルートディレクトリを取得（Git 管理下でない場合は空文字列になる）
-  local git_root = vim.fn.systemlist("git rev-parse --show-toplevel")[1] or ""
-  if git_root == "" then
-    -- Git 管理下でない場合は、相対パス（カレントディレクトリ基準）を返す
-    return vim.fn.expand("%:.")
-  end
-  -- ファイルパスが git_root から始まる場合、git_root より後ろを返す
-  if string.sub(filepath, 1, #git_root) == git_root then
-    -- git_root とファイルパスの間の "/" 分を調整して返す
-    return string.sub(filepath, #git_root + 2)
-  else
-    return vim.fn.expand("%:.")
-  end
-end
-
 function toggle_virtual_edit()
   if vim.g.toggle_virtualedit == 0 then
     vim.g.toggle_virtualedit = 1

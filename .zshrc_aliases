@@ -17,7 +17,6 @@ ai() {
 alias l='ls -AlFGhv'
 alias ls='ls -AFGv'
 alias g='git'
-alias tree='tree -a'
 alias less='less -R'
 alias p='pbpaste'
 alias c='pbcopy'
