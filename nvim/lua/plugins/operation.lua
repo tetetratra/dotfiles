@@ -8,7 +8,6 @@ return {
     end,
   },
   { 'tpope/vim-surround' },
-  { 'vim-scripts/Align' },
   {
     'kana/vim-operator-replace',
     dependencies = { 'kana/vim-operator-user' },

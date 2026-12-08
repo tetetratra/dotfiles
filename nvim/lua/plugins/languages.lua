@@ -25,13 +25,6 @@ return {
       vim.g.vim_markdown_conceal = 0
     end,
   },
-  {
-    'mattn/emmet-vim',
-    ft = 'html',
-    config = function()
-      vim.g.user_emmet_leader_key = '<C-Z>'
-    end,
-  },
   { 'cespare/vim-toml', ft = 'toml' },
   { 'mechatroner/rainbow_csv', ft = 'csv' },
   { 'aklt/plantuml-syntax', ft = 'plantuml' },

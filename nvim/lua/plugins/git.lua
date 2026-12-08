@@ -7,8 +7,6 @@ return {
       vim.cmd('cabbrev l Git log --follow -p %')
     end,
   },
-  { 'tpope/vim-rhubarb' },
-  { 'sindrets/diffview.nvim' },
   -- 未addの変更はgitgutter、デフォルトブランチ（developやmain）との差分はgitsignsで表示する
   -- コミット済みの行でも、PRに入る変更かどうかをサインカラムで見分けるため
   -- gitsignsもgitgutterも比較対象はバッファごとに1つしか持てないため、2つを併用している
@@ -105,21 +103,6 @@ return {
     'rhysd/conflict-marker.vim',
     config = function()
       vim.g.conflict_marker_enable_mappings = 0
-    end,
-  },
-  -- 使い方例:
-  -- :Octo https://github.com/owner/repo/issues/123
-  -- :e octo://owner/repo/issue/123
-  -- :Octo pr list
-  {
-    'pwntester/octo.nvim',
-    dependencies = {
-      'nvim-lua/plenary.nvim',
-      'nvim-telescope/telescope.nvim',
-      'nvim-tree/nvim-web-devicons',
-    },
-    config = function()
-      require("octo").setup()
     end,
   },
 }

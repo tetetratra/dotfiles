@@ -15,7 +15,6 @@ local c = function(key, definition)
 end
 
 n("<Esc>", ":noh<CR>")
-n("T", ":lua write_last_messages_to_new_buffer()<CR>")
 n("t", ":tabnew<CR>")
 -- タブを複製
 n("yt", ":lua tab_clone_with_cursor()<CR>")

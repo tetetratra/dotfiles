@@ -9,20 +9,6 @@ function home()
   return ""
 end
 
-function write_last_messages_to_new_buffer()
-  vim.cmd("enew")
-
-  -- 読み取り専用を解除（必要なら）
-  vim.bo.readonly = false
-  vim.bo.buftype = ""
-
-  local messages = vim.fn.execute("messages")
-  local lines = vim.split(messages, "\n")
-
-  -- メッセージを書き込み
-  vim.api.nvim_buf_set_lines(0, 0, -1, true, lines)
-end
-
 function get_github_url()
   -- 現在開いているバッファのファイルパスを相対パスに変換
   local filepath = vim.fn.fnamemodify(vim.fn.expand("%:p"), ":~:.")
