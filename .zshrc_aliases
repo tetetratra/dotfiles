@@ -34,11 +34,6 @@ alias n='nvim $(git ls-ss)'
 # chrome
 alias chrome='/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome'
 alias chrome-full='(){ chrome --app="$1" }' # 関数として呼び出さないと引数が展開されないため
-# rails
-alias be='bundle exec'
-alias lesstestlog='echo "--------------------" >> log/test.log; less +F log/test.log'
-alias lessdeveloplog='echo "--------------------" >> log/development.log; less +F log/development.log'
-alias rspec-structure="grep -E '(describe|context|it) '"
 # docker
 alias d='docker'
 alias dc='docker compose'
