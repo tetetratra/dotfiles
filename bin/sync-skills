@@ -21,8 +21,12 @@ agents = { 'claude-code' => 'claude', 'codex' => 'codex' }
   .select { |_, command| system("command -v #{command} > /dev/null") }.keys
 abort 'インストール先のエージェント（claude / codex）が見つかりません' if agents.empty?
 
-entries = (config['remote'] || []).map { |e| [e['source'], e['skills']] } +
-          (config['local'] || []).map { |e| [File.expand_path(e['path']), e['skills']] }
+# local のディレクトリは PC ごとに作るもので、無い PC もあるため、無ければ飛ばす
+local_entries = (config['local'] || []).map { |e| [File.expand_path(e['path']), e['skills']] }
+local_entries, missing_locals = local_entries.partition { |path, _| Dir.exist?(path) }
+missing_locals.each { |path, _| puts "ディレクトリが無いため飛ばします: #{path}" }
+
+entries = (config['remote'] || []).map { |e| [e['source'], e['skills']] } + local_entries
 
 # npx skills の出力は多いので取り込んで捨て、失敗したときだけ表示して止める
 run = lambda do |*args, error_message|

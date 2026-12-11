@@ -188,7 +188,9 @@ ln -sf ~/p/dotfiles/AGENTS.md                      ~/.gemini/GEMINI.md
 
 mise install
 
-# AIエージェントのスキルをインストール（詳細は「AIエージェントのスキル管理」を参照）
+# ローカル環境でのみ管理したいスキルを置くディレクトリを作る
+mkdir ~/skills_local
+# AIエージェントのスキルをインストール
 sync-skills
 
 # tmuxのプラグインマネージャーをインストール
@@ -259,9 +261,7 @@ alias u='(){ dcr app "bundle exec rubocop -A $1 $(git ss | grep .rb | t)" }'
 ## AIエージェントのスキル管理
 
 [npx skills](https://github.com/vercel-labs/skills) で管理する。使うスキルは [`skills.yml`](skills.yml) に書く。
-
 スキルを追加・削除したいとき（`skills.yml` を書き換えてから）や、スキルを最新にしたいときは、以下を実行する。
-`skills.yml` に書いた通りに追加・更新・削除される。
 
 ```bash
 sync-skills
