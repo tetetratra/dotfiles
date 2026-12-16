@@ -228,35 +228,21 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
   - 辞書を登録
 - clippyのキーボードショートカットの設定をする
 - Karabiner-Elements で "my confing" にある設定のみをすべてenableにする
-- .gitconfig_local を作る
 
-例
-```
-[user]
-name = tetetratra
-email = 44367208+tetetratra@users.noreply.github.com
+## 特定の環境にだけ設定を入れたい場合
 
-# ディレクトリごとに設定を変えたい場合はincludeIfを利用して分ける
-[includeIf "gitdir:~/p/"]
-  path = ~/.gitconfig_p
-[includeIf "gitdir:~/xxx/"]
-  path = ~/.gitconfig_xxx
-```
+このリポジトリには入れず、以下のファイルに書く。
 
-## 各リポジトリをcloneしたディレクトリごとの作業
-
-`.zshrc.local` を作り、そのリポジトリでのみ利用する便利コマンドなどを書いておく
-
-例
-```
-alias d-rails_s="(){ dc up -d && dce app 'bin/rails s' }"
-alias d-bundle="(){ dcr app 'bundle install' }"
-alias d-migrate="(){ dc up -d && dce app 'bin/rails db:migrate' }"
-alias d-sidekiq="(){ dc up -d && dce app 'bundle exec sidekiq' }"
-alias d-yarn_dev="(){ dc up -d && dce app 'yarn dev' }"
-alias s='(){ dcr app "bundle exec rspec $1 $(git ss | grep .rb | t)" }'
-alias u='(){ dcr app "bundle exec rubocop -A $1 $(git ss | grep .rb | t)" }'
-```
+| 対象 | 設定するもの | ファイル | 例 |
+| --- | --- | --- | --- |
+| PC | zsh | `~/.zshrc_local` | |
+| PC | git | `~/.gitconfig_local` | `[user]`<br>`name = tetetratra`<br>`email = 44367208+tetetratra@users.noreply.github.com` |
+| PC | mise | `~/.config/mise/config.toml`（シンボリックリンクを張らず、直接書く。書いた後に `mise install` を実行する） | |
+| PC | AIエージェントへの指示 | `~/AGENTS.local.md` | |
+| PC | AIエージェントのスキル | `~/skills_local/` | |
+| ディレクトリ | zsh | `.zshrc.local` | |
+| ディレクトリ | git | `~/.gitconfig_local` の `includeIf` で、読み込むファイルを分ける | `[includeIf "gitdir:~/p/"]`<br>`path = ~/.gitconfig_p` |
+| ディレクトリ | mise | `mise.local.toml` | |
 
 ## AIエージェントのスキル管理
 
