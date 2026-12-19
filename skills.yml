@@ -13,6 +13,9 @@
 remote:
   - source: tetetratra/skills
   - source: tetetratra/knowledge
+  - source: anthropics/skills
+    skills:
+      - doc-coauthoring
   - source: nanaism/yomiyasu
     skills:
       - yomiyasu
