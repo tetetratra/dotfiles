@@ -12,7 +12,6 @@
 
 remote:
   - source: tetetratra/skills
-  - source: tetetratra/knowledge
   - source: anthropics/skills
     skills:
       - doc-coauthoring
