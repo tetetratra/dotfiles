@@ -2,6 +2,34 @@
   "title": "my confing",
   "rules": [
     {
+      "description": "Ctrl+` で iPhoneミラーリングを開く",
+      "manipulators": [
+        {
+          "from": {
+            "key_code": "grave_accent_and_tilde",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "software_function": {
+                "open_application": {
+                  "bundle_identifier": "com.apple.ScreenContinuity"
+                }
+              }
+            }
+          ],
+          "type": "basic"
+        }
+      ]
+    },
+    {
       "description": "Chrome 内で Ctrl+H/L を左・右のタブへの移動に変換する",
       "manipulators": [
         {
@@ -360,18 +388,23 @@
       ]
     },
     {
-      "description": "Ctrl+3 で Claude デスクトップアプリを開く",
+      "description": "Ctrl+3 で ChatGPT と Claude を相互に切り替える（他のアプリからは設定ファイルで指定したアプリを開く。未設定時は ChatGPT）",
       "manipulators": [
         {
-          "type": "basic",
+          "conditions": [
+            {
+              "bundle_identifiers": [
+                "^com\\.openai\\.codex$",
+                "^com\\.openai\\.chat$"
+              ],
+              "type": "frontmost_application_if"
+            }
+          ],
           "from": {
             "key_code": "3",
             "modifiers": {
               "mandatory": [
                 "control"
-              ],
-              "optional": [
-                "caps_lock"
               ]
             }
           },
@@ -383,7 +416,62 @@
                 }
               }
             }
-          ]
+          ],
+          "type": "basic"
+        },
+        {
+          "conditions": [
+            {
+              "bundle_identifiers": [
+                "^com\\.anthropic\\.claudefordesktop$"
+              ],
+              "type": "frontmost_application_if"
+            }
+          ],
+          "from": {
+            "key_code": "3",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ]
+            }
+          },
+          "to": [
+            {
+              "software_function": {
+                "open_application": {
+                  "bundle_identifier": "com.openai.codex"
+                }
+              }
+            }
+          ],
+          "type": "basic"
+        },
+        {
+          "conditions": [
+            {
+              "bundle_identifiers": [
+                "^com\\.openai\\.chat$",
+                "^com\\.openai\\.codex$",
+                "^com\\.anthropic\\.claudefordesktop$"
+              ],
+              "type": "frontmost_application_unless"
+            }
+          ],
+          "from": {
+            "key_code": "3",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "AI_APP=$(grep -v '^#' ~/.config/karabiner-default-ai-app.conf 2>/dev/null | sed -n 's/^AI_APP=//p' | tail -n 1); if [ \"$AI_APP\" = 'claude' ]; then open -a 'Claude'; else open -a 'ChatGPT'; fi"
+            }
+          ],
+          "type": "basic"
         }
       ]
     },
