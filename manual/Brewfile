@@ -48,6 +48,7 @@ cask "docker"
 cask "google-japanese-ime"
 cask "clipy"
 cask "karabiner-elements"
+cask "rectangle"
 cask "font-noto-nerd-font"
 cask "qlmarkdown" # Quick LookでMarkdownをプレビューするツール
 
