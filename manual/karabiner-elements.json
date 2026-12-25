@@ -2,148 +2,6 @@
   "title": "my confing",
   "rules": [
     {
-      "description": "Ctrl+1/2/3 で Chrome・iTerm2・Slack を開く（iTerm2 内の Ctrl+2 は専用操作）",
-      "manipulators": [
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "1",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "software_function": {
-                "open_application": {
-                  "bundle_identifier": "com.google.Chrome"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "2",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "software_function": {
-                "open_application": {
-                  "bundle_identifier": "com.googlecode.iterm2"
-                }
-              }
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_unless",
-              "bundle_identifiers": [
-                "^com\\.googlecode\\.iterm2$"
-              ]
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "3",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "software_function": {
-                "open_application": {
-                  "bundle_identifier": "com.tinyspeck.slackmacgap"
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "description": "Slack 内の Ctrl+4 で Slack のウィンドウを順に切り替える（macOS の「次のウィンドウを操作対象にする」に割り当てている Ctrl+Space を送る）",
-      "manipulators": [
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "4",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "spacebar",
-              "modifiers": [
-                "left_control"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.tinyspeck\\.slackmacgap$"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "description": "Cmd+Shift+D で macOS のダークモード・ライトモードを切り替える",
-      "manipulators": [
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "d",
-            "modifiers": {
-              "mandatory": [
-                "command",
-                "shift"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to tell appearance preferences to set dark mode to not dark mode'"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "description": "Chrome 内で Ctrl+H/L を左・右のタブへの移動に変換する",
       "manipulators": [
         {
@@ -258,7 +116,7 @@
       ]
     },
     {
-      "description": "iTerm2 内で Ctrl+2 を Ctrl+B → Ctrl+B、Ctrl+Enter を Ctrl+B → Z、Shift+Enter を Ctrl+J、Ctrl+Shift+H/L を Ctrl+B → P/N に変換する",
+      "description": "iTerm2 内の Ctrl+2 で tmux の次のペインに移動、Ctrl+Enter でペインの最大化を切り替え、Ctrl+Shift+H/L で前・次のウィンドウに移動、Shift+Enter で Claude Code の入力を改行する（順に、tmux の Ctrl+B → Ctrl+B、Ctrl+B → Z、Ctrl+B → P/N と、改行の Ctrl+J を送る）",
       "manipulators": [
         {
           "type": "basic",
@@ -438,6 +296,186 @@
       ]
     },
     {
+      "description": "Ctrl+1 で Chrome を開く",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "1",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "software_function": {
+                "open_application": {
+                  "bundle_identifier": "com.google.Chrome"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Ctrl+2 で iTerm2 を開く",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "2",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "software_function": {
+                "open_application": {
+                  "bundle_identifier": "com.googlecode.iterm2"
+                }
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.googlecode\\.iterm2$"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Ctrl+3 で Claude デスクトップアプリを開く",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "3",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "software_function": {
+                "open_application": {
+                  "bundle_identifier": "com.anthropic.claudefordesktop"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Slack 内の Ctrl+4 で Slack のウィンドウを順に切り替える（macOS の「次のウィンドウを操作対象にする」に割り当てている Ctrl+Space を送る）",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "4",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "spacebar",
+              "modifiers": [
+                "left_control"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.tinyspeck\\.slackmacgap$"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Ctrl+4 で Slack を開く",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "4",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "software_function": {
+                "open_application": {
+                  "bundle_identifier": "com.tinyspeck.slackmacgap"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Cmd+Shift+D で macOS のダークモード・ライトモードを切り替える",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "d",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to tell appearance preferences to set dark mode to not dark mode'"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "description": "Change Left Command + h/j/k/l/n/p to Arrows and Left Command + Shift + n/p to Scroll (from 'Change Command + h/j/k/l to Arrows')",
       "manipulators": [
         {
@@ -595,156 +633,6 @@
           "to": [
             {
               "key_code": "down_arrow"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "description": "コマンドキーを単体で押したときに、英数・かなキーを送信する。（左コマンドキーは英数、右コマンドキーはかな） (rev 3) (from default config)",
-      "manipulators": [
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "left_command",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "parameters": {
-            "basic.to_if_held_down_threshold_milliseconds": 100
-          },
-          "to": [
-            {
-              "key_code": "left_command",
-              "lazy": true
-            }
-          ],
-          "to_if_held_down": [
-            {
-              "key_code": "left_command"
-            }
-          ],
-          "to_if_alone": [
-            {
-              "key_code": "japanese_eisuu"
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "right_command",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "parameters": {
-            "basic.to_if_held_down_threshold_milliseconds": 100
-          },
-          "to": [
-            {
-              "key_code": "right_command",
-              "lazy": true
-            }
-          ],
-          "to_if_held_down": [
-            {
-              "key_code": "right_command"
-            }
-          ],
-          "to_if_alone": [
-            {
-              "key_code": "japanese_kana"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "description": "escキーを押したときに、英数キーも送信する（vim用）(from default config)",
-      "manipulators": [
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "escape"
-          },
-          "to": [
-            {
-              "key_code": "escape"
-            },
-            {
-              "key_code": "japanese_eisuu"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "description": "Ctrl+[を押したときに、英数キーも送信する（vim用） (rev 2) (from default config)",
-      "manipulators": [
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "open_bracket",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "open_bracket",
-              "modifiers": [
-                "control"
-              ]
-            },
-            {
-              "key_code": "japanese_eisuu"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "keyboard_type_if",
-              "keyboard_types": [
-                "ansi",
-                "iso"
-              ]
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "close_bracket",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "close_bracket",
-              "modifiers": [
-                "control"
-              ]
-            },
-            {
-              "key_code": "japanese_eisuu"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "keyboard_type_if",
-              "keyboard_types": [
-                "jis"
-              ]
             }
           ]
         }
@@ -1078,6 +966,156 @@
               "mouse_key": {
                 "vertical_wheel": 32
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "コマンドキーを単体で押したときに、英数・かなキーを送信する。（左コマンドキーは英数、右コマンドキーはかな） (rev 3) (from default config)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "left_command",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "parameters": {
+            "basic.to_if_held_down_threshold_milliseconds": 100
+          },
+          "to": [
+            {
+              "key_code": "left_command",
+              "lazy": true
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_command"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "japanese_eisuu"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "right_command",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "parameters": {
+            "basic.to_if_held_down_threshold_milliseconds": 100
+          },
+          "to": [
+            {
+              "key_code": "right_command",
+              "lazy": true
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "right_command"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "japanese_kana"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "escキーを押したときに、英数キーも送信する（vim用）(from default config)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "escape"
+          },
+          "to": [
+            {
+              "key_code": "escape"
+            },
+            {
+              "key_code": "japanese_eisuu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Ctrl+[を押したときに、英数キーも送信する（vim用） (rev 2) (from default config)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "open_bracket",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "open_bracket",
+              "modifiers": [
+                "control"
+              ]
+            },
+            {
+              "key_code": "japanese_eisuu"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "keyboard_type_if",
+              "keyboard_types": [
+                "ansi",
+                "iso"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "close_bracket",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "close_bracket",
+              "modifiers": [
+                "control"
+              ]
+            },
+            {
+              "key_code": "japanese_eisuu"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "keyboard_type_if",
+              "keyboard_types": [
+                "jis"
+              ]
             }
           ]
         }
